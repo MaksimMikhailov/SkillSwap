@@ -23,7 +23,7 @@ export function Favorite() {
 
     return [...skills].filter((el) => parseUserLocarStorage.includes(el.id));
   }
-  console.log();
+
   const mapCategoryNames = (ids: string[], categories: ICategory[]) =>
     ids
       .map((ids) => categories.find((el) => el.id === ids)?.name)
@@ -74,7 +74,7 @@ export function Favorite() {
       })
       .filter((card) => card !== undefined);
   }
-  console.log(hasFavorite);
+
   return (
     <div className={styles.global}>
       {!hasFavorite ? (

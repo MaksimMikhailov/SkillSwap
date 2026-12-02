@@ -21,9 +21,7 @@ export function NotificationsModal() {
     return notificationFilters;
   }
   const newNotification = getNotification(true);
-  console.log(newNotification);
   const readNotification = getNotification(false);
-  console.log(readNotification);
   return (
     <>
       <div className={styles.modalGlobal}>

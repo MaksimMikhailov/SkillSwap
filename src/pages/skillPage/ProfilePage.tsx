@@ -15,7 +15,6 @@ export const ProfilePage = () => {
     searchParams.get("tab") === "favorite" ? "Избранное" : "Личный кабинет",
   );
   function getCurrentStep() {
-    console.log(currentStep);
     switch (currentStep) {
       case "Заявки":
         return <Request />;

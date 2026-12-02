@@ -10,12 +10,12 @@ interface PropsFilters {
 export interface FiltersChangeMod {
   skillType: string;
   categoryIds: string[];
+  subCategory: string[];
   gender: string;
   cityIds: string[];
 }
 export function Filter({ onChange, filters }: PropsFilters) {
   const { category, city } = useSelector((state: RootState) => state.user);
-
   const [visibleCount, setVisibleCount] = useState({
     categories: 3,
     city: 5,
@@ -24,8 +24,8 @@ export function Filter({ onChange, filters }: PropsFilters) {
     categories: false,
     city: false,
   });
+  const [openSubCategory, setOpenSubCategory] = useState<string[]>([]);
 
-  console.log(filters);
   return (
     <aside>
       <form className={styles.form}>
@@ -60,31 +60,95 @@ export function Filter({ onChange, filters }: PropsFilters) {
         <div className={styles.checkbox}>
           <h2 className={styles.titles}>Навыки</h2>
           {category.slice(0, visibleCount.categories).map((el) => (
-            <label
-              htmlFor={el.id}
-              key={el.id}
-              className={
-                filters.categoryIds.includes(el.id) ? styles.activeCheckBox : ""
-              }
-            >
-              <input
-                type="radio"
-                value={el.name}
-                id={el.id}
-                name="skills"
-                onChange={() => {
-                  let result;
-                  if (filters.categoryIds.includes(el.id)) {
-                    result = filters.categoryIds.filter((id) => id !== el.id);
-                  } else {
-                    result = [...filters.categoryIds];
-                    result.push(el.id);
+            <>
+              <label
+                htmlFor={`category-${el.id}`}
+                key={`category-${el.id}`}
+                className={`
+                  ${
+                    filters.categoryIds.includes(el.id)
+                      ? styles.activeCheckBox
+                      : ""
                   }
-                  onChange({ ...filters, categoryIds: result });
-                }}
-              />
-              {el.name}
-            </label>
+                  ${styles.labelFilters}
+               `}
+              >
+                <input
+                  type="checkbox"
+                  value={el.name}
+                  id={`category-${el.id}`}
+                  name="categories"
+                  onClick={() => {
+                    setOpenSubCategory((prev) =>
+                      prev.includes(el.id)
+                        ? prev.filter((id) => id !== el.id)
+                        : [...prev, el.id],
+                    );
+                  }}
+                  onChange={() => {
+                    let result = el.subcategories.map((item) => item.id);
+                    if (filters.categoryIds.includes(el.id)) {
+                      result = filters.subCategory.filter(
+                        (id) => !result.includes(id),
+                      );
+                    }
+                    onChange({
+                      ...filters,
+                      categoryIds: filters.categoryIds.includes(el.id)
+                        ? filters.categoryIds.filter((id) => id !== el.id)
+                        : [...filters.categoryIds, el.id],
+                      subCategory: [...result, ...filters.subCategory],
+                    });
+                  }}
+                />
+                {el.name}
+                <img
+                  src={chevronDown}
+                  alt=""
+                  className={styles.hidden}
+                  style={{
+                    rotate: openSubCategory.includes(el.id) ? "180deg" : "0deg",
+                  }}
+                />
+              </label>
+              {openSubCategory.includes(el.id) &&
+                el.subcategories.map((el) => (
+                  <div className={styles.subCategoryiesWrap}>
+                    <label
+                      htmlFor={`subcategory-${el.id}`}
+                      key={`subcategory-${el.id}`}
+                      className={`
+                  ${
+                    filters.subCategory.includes(el.id)
+                      ? styles.activeCheckBox
+                      : ""
+                  }
+                  ${styles.labelFilters}
+               `}
+                    >
+                      <input
+                        type="checkbox"
+                        value={el.name}
+                        id={`subcategory-${el.id}`}
+                        name="subcategories"
+                        onChange={() => {
+                          let result;
+                          if (filters.subCategory.includes(el.id)) {
+                            result = filters.subCategory.filter(
+                              (id) => id !== el.id,
+                            );
+                          } else {
+                            result = [...filters.subCategory];
+                            result.push(el.id);
+                          }
+                          onChange({ ...filters, subCategory: result });
+                        }}
+                      />
+                      {el.name}
+                    </label>
+                  </div>
+                ))}
+            </>
           ))}
           <button
             className={`${styles.moreCategory} ${switchBtn.categories ? styles.active : ""}`}
@@ -113,18 +177,18 @@ export function Filter({ onChange, filters }: PropsFilters) {
               value: "Не имеет значения",
               id: "none",
             },
-            { value: "Мужской", id: "man" },
-            { value: "Женский", id: "girl" },
+            { value: "Мужской", id: "male" },
+            { value: "Женский", id: "female" },
           ].map((el) => (
             <label
-              htmlFor={el.id}
+              htmlFor={`city-${el.id}`}
               key={el.id}
               className={filters.gender === el.id ? styles.activeRadio : ""}
             >
               <input
                 type="radio"
                 value={el.value}
-                id={el.id}
+                id={`city-${el.id}`}
                 name="gender"
                 onChange={() => {
                   onChange({ ...filters, gender: el.id });
@@ -155,7 +219,12 @@ export function Filter({ onChange, filters }: PropsFilters) {
                   onChange({ ...filters, cityIds: result });
                 }}
               >
-                <input type="checkbox" value={el.name} id={el.id} />
+                <input
+                  type="checkbox"
+                  value={el.name}
+                  id={el.id}
+                  name="citys"
+                />
                 {el.name}
               </label>
             </>

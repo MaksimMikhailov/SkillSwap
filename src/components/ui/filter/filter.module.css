@@ -68,23 +68,26 @@
   left: -24.1px;
 }
 
-.activeCheckBox::before {
-  content: "";
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  left: -30px;
-  border-radius: 8px;
-  border: 1px solid #508826;
-}
 .activeCheckBox::after {
   content: "";
-  position: absolute;
-  background-color: #508826;
   width: 10px;
-  height: 10px;
+  height: 7px;
+  position: absolute;
+  top: 7px;
+  left: -22px;
+  rotate: -45deg;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+}
+.activeCheckBox::before {
+  border: 1px solid #abd27a !important;
+  content: "";
+  position: absolute;
+  background-color: #abd27a;
+  width: 100%;
+  height: 100%;
   border-radius: 8px;
-  top: 31.6%;
+
   left: -23.1px;
 }
 .titles {
@@ -119,4 +122,25 @@
   img {
     rotate: 180deg;
   }
+}
+.hidden {
+  transition: all 0.3s linear;
+  opacity: 0;
+}
+.labelFilters {
+  display: flex;
+  user-select: none;
+  justify-content: space-between;
+  width: 252px;
+}
+.labelFilters:hover {
+  .hidden {
+    opacity: 1;
+  }
+}
+.subCategoryiesWrap {
+  margin-left: 34px;
+}
+.activeSubCat {
+  display: none;
 }

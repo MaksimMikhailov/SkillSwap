@@ -16,7 +16,6 @@ export function Request() {
     const dateNew = today.getFullYear() - birth.getFullYear();
     return dateNew;
   }
-  console.log(city);
   function getCityId(cityArray: string) {
     const cityCurrent = city.find((el) => el.id === cityArray);
     if (!cityCurrent) return "Город не найден";

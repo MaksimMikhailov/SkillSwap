@@ -104,7 +104,6 @@ export function RegisterStepThreeLeft({
     (itemuser) =>
       sub.find((itemcategory) => itemcategory.id === itemuser)?.name || "",
   );
-  console.log(selectorSubCategoryies);
   return (
     <form onSubmit={handleSubmit}>
       <Input

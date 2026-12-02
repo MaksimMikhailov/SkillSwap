@@ -14,15 +14,15 @@ import type { RootState } from "../../../services/store";
 import { actionLogout } from "../../../services/store/slice/authSlice";
 import { NotificationsModal } from "../../modals/notificationsModal";
 import { SkillsModal } from "../../modals/skillsModal";
+import { actionValue } from "../../../services/store/slice/searchSlice";
 export function AppHeader() {
   const isAuth = useSelector((store: RootState) => store.auth.IsAuth);
   const auth = useSelector((store: RootState) => store.auth.auth);
+  const { value } = useSelector((store: RootState) => store.search);
   const [modalProf, setModalProf] = useState(false);
   const [buttonStatus, setButtonStatus] = useState(false);
   const [modalNotification, setModalNotification] = useState(false);
   const dispatch = useDispatch();
-  console.log(isAuth);
-  const [value, setValue] = useState("");
   return (
     <header className={styles.header}>
       <Link to={routes.main}>
@@ -42,9 +42,9 @@ export function AppHeader() {
         </div>
       </nav>
       <Input
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => dispatch(actionValue(event.target.value))}
         value={value}
-        placeholder="Искать навык"
+        placeholder="Искать пользователя"
         type="search"
       />
       {!isAuth ? (

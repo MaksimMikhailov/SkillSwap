@@ -1,6 +1,7 @@
 .container {
   display: flex;
   max-width: 1368px;
+  min-width: 1200px;
   justify-content: center;
   gap: 25px;
   margin: 32px;
